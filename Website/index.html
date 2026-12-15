@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodDrone — Pesan & Kirim Makanan dengan Autonomous Drone</title>
+  <meta name="description" content="FoodDrone: sistem informasi pemesanan dan pengiriman makanan berbasis autonomous drone. Proyek Manajemen Proyek TI, Teknik Informatika, Universitas Nusa Putra 2026.">
+  <meta name="theme-color" content="#162a4d">
+  <meta property="og:title" content="FoodDrone — Pengiriman Makanan Berbasis Autonomous Drone">
+  <meta property="og:description" content="Pesan makanan, pantau drone, terima di tujuan. Prototipe simulasi Webots + aplikasi + dashboard.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><img src="assets/logo-mark.svg" alt=""><span>Food<b>Drone</b></span></a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tentang">Tentang</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#teknologi">Teknologi</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#tim">Tim</a>
+      <a href="#kontak" class="btn btn-primary">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">🎓 Proyek Kampus · Universitas Nusa Putra 2026</span>
+        <h1>Makanan datang <em>lewat udara</em>, bukan macet.</h1>
+        <p>FoodDrone adalah sistem pemesanan dan pengiriman makanan berbasis autonomous drone. Pesan lewat aplikasi, tentukan titik tujuan, lalu pantau drone sampai tiba.</p>
+        <div class="hero-cta">
+          <a href="#cara-kerja" class="btn btn-primary">Lihat Cara Kerja →</a>
+          <a href="#fitur" class="btn btn-ghost">Jelajahi Fitur</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="tile"><img src="assets/logo-mark.svg" alt="Ilustrasi drone FoodDrone membawa makanan"></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong data-count="11">0</strong><span>minggu pengerjaan</span></div>
+      <div class="stat"><strong data-count="5">0</strong><span>anggota tim</span></div>
+      <div class="stat"><strong data-count="17">0</strong><span>tabel database</span></div>
+      <div class="stat"><strong data-count="3">0</strong><span>peran pengguna</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="eyebrow">Tentang Proyek</span>
+      <h2>Alternatif pengiriman yang lebih efisien?</h2>
+      <p>Pesan-antar makanan lewat kendaraan darat sering terkendala kemacetan, kondisi jalan, dan waktu tempuh yang sulit diprediksi. Biaya kirim juga bisa menambah total pengeluaran pelanggan.</p>
+      <p>FoodDrone mengeksplorasi autonomous drone sebagai alternatif: pesawat tanpa awak yang mengikuti rute berdasarkan algoritma navigasi. Prototipe diuji di simulasi <b>Webots R2025a</b> dengan peta kota dari <b>OpenStreetMap</b>, memakai navigasi <b>A* Pathfinding</b> dan penghindaran rintangan.</p>
+      <div class="note"><b>Catatan jujur:</b> penghematan ongkos kirim belum dapat dipastikan sebelum ada pengukuran biaya operasional, dan keberhasilan di simulasi belum otomatis berarti siap dipakai dengan drone fisik.</div>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card"><div class="icon">🧭</div><h3>Navigasi otomatis</h3><p>Rute dihitung dengan A* dan dihitung ulang saat ada rintangan.</p></div>
+      <div class="card"><div class="icon blue">📍</div><h3>Pin lokasi</h3><p>Pelanggan menentukan titik tujuan langsung di peta.</p></div>
+      <div class="card"><div class="icon navy">📡</div><h3>Tracking real-time</h3><p>Posisi, baterai, dan status drone tampil lewat WebSocket.</p></div>
+      <div class="card"><div class="icon">🧩</div><h3>Modular</h3><p>Simulasi dapat diganti drone sungguhan tanpa ubah aplikasi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section id="fitur" class="bg-soft">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Fitur</span>
+      <h2>Satu sistem, tiga peran pengguna</h2>
+      <p class="lead">Aplikasi Android untuk pelanggan dan restoran, plus dashboard web untuk super admin.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card reveal">
+        <div class="icon">🍔</div>
+        <h3>Pelanggan</h3>
+        <ul class="checks">
+          <li>Registrasi &amp; login</li>
+          <li>Katalog restoran dan menu</li>
+          <li>Pemesanan + pin lokasi tujuan</li>
+          <li>Pembayaran simulasi &amp; voucher</li>
+          <li>Pelacakan drone &amp; notifikasi</li>
+          <li>Riwayat pesanan</li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <div class="icon blue">🏪</div>
+        <h3>Mitra / Restoran</h3>
+        <ul class="checks">
+          <li>Pendaftaran outlet</li>
+          <li>Kelola menu &amp; stok dapur</li>
+          <li>Terima &amp; konfirmasi pesanan</li>
+          <li>Sewa drone &amp; drone dock</li>
+          <li>Masukkan makanan ke drone</li>
+          <li>Laporan penjualan</li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <div class="icon navy">🛰️</div>
+        <h3>Super Admin</h3>
+        <ul class="checks">
+          <li>Radar &amp; kualitas armada drone</li>
+          <li>Kelola koridor udara</li>
+          <li>Telemetri sistem &amp; cuaca</li>
+          <li>Kelola &amp; tindak insiden</li>
+          <li>Monitoring pesanan &amp; pengguna</li>
+          <li>Laporan &amp; log audit</li>
+        </ul>
+      </article>
+    </div>
+    <p class="center reveal" style="margin-top:34px">
+      <a class="btn btn-outline" href="https://www.figma.com/design/NWIEmuNLsAD5HHEAQpBg3I/SkyBite?node-id=0-1&t=uZ6jlgJDzcCsc4L4-1" target="_blank" rel="noopener">Lihat desain UI/UX di Figma ↗</a>
+    </p>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja" class="bg-navy">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Cara Kerja</span>
+      <h2>Dari pesanan sampai mendarat</h2>
+      <p class="lead">Empat langkah sederhana, semua terhubung lewat backend.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Pesan</h3><p>Pelanggan memilih menu, menentukan titik tujuan di peta, lalu membayar (simulasi).</p></div>
+      <div class="step reveal"><h3>Konfirmasi</h3><p>Pesanan diteruskan ke mitra. Diterima: makanan disiapkan. Ditolak: pesanan dibatalkan.</p></div>
+      <div class="step reveal"><h3>Terbang</h3><p>Sistem memilih drone standby berbaterai cukup. Controller menghitung rute A*.</p></div>
+      <div class="step reveal"><h3>Mendarat</h3><p>Rintangan dihindari dengan hitung ulang rute. Status selesai, pelanggan diberi tahu.</p></div>
+    </div>
+
+    <!-- Demo tracker -->
+    <div class="demo reveal">
+      <div class="demo-top">
+        <div><h3>Demo pelacakan pengiriman</h3><small>Animasi ilustrasi, bukan data simulasi sungguhan.</small></div>
+        <button class="btn btn-primary" id="demoBtn">▶ Mulai simulasi</button>
+      </div>
+      <div class="sky">
+        <div class="line"></div>
+        <div class="home">🏪</div>
+        <img id="droneIcon" src="assets/logo-mark.svg" alt="Drone">
+        <div class="dest">📍</div>
+      </div>
+      <div class="progress" id="progress">
+        <div class="p-step">Pesanan diterima</div>
+        <div class="p-step">Makanan disiapkan</div>
+        <div class="p-step">Drone terbang</div>
+        <div class="p-step">Mendarat</div>
+      </div>
+      <div class="demo-meta">
+        <span>Status: <b id="dStatus">Menunggu</b></span>
+        <span>Baterai: <b id="dBat">100%</b><span class="battery"><i id="dBatBar"></i></span></span>
+        <span>Jarak tersisa: <b id="dDist">1,2 km</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEKNOLOGI -->
+<section id="teknologi">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Arsitektur &amp; Teknologi</span>
+      <h2>Empat bagian, satu backend</h2>
+      <p class="lead">Aplikasi dan dashboard bicara ke backend lewat REST API. Posisi drone mengalir lewat WebSocket.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch-row">
+        <div class="node"><h4>📱 Aplikasi Android</h4><p>Pelanggan: pesan, bayar, lacak. Mitra: menu, pesanan, sewa drone.</p></div>
+        <div class="node"><h4>🖥️ Dashboard Web Admin</h4><p>Armada drone, pengguna, pesanan, insiden, laporan.</p></div>
+      </div>
+      <div class="arrows">▲ REST API ▼ &nbsp;·&nbsp; ▲ WebSocket (posisi drone) ▼</div>
+      <div class="node core"><h4>⚙️ Backend (server aplikasi)</h4><p>REST API · WebSocket · Penugasan drone</p></div>
+      <div class="arrows">▲ baca &amp; tulis data ▼ &nbsp;·&nbsp; ▲ kirim tujuan / posisi &amp; status ▼</div>
+      <div class="arch-row">
+        <div class="node"><h4>🗄️ Database MariaDB</h4><p>17 tabel: pengguna, mitra, menu, transaksi, armada, insiden.</p></div>
+        <div class="node"><h4>🚁 Simulasi Webots R2025a</h4><p>Peta OSM, controller Python, A*, baterai, rintangan, zona terlarang.</p></div>
+      </div>
+    </div>
+    <div class="chips reveal">
+      <span class="chip">Webots R2025a</span><span class="chip">Python</span><span class="chip">A* Pathfinding</span>
+      <span class="chip">OpenStreetMap</span><span class="chip">REST API</span><span class="chip">WebSocket</span>
+      <span class="chip">MariaDB</span><span class="chip">Figma</span><span class="chip">Trello</span>
+      <span class="chip">GitHub</span><span class="chip">Postman</span>
+    </div>
+  </div>
+</section>
+
+<!-- TUJUAN -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Target Proyek</span>
+      <h2>Tujuan yang terukur</h2>
+      <p class="lead">Target angka merupakan usulan awal dan disepakati bersama dosen pembimbing.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="icon">🎯</div><h3>Navigasi</h3><p>Drone mencapai tujuan di minimal <b>8 dari 10</b> skenario uji.</p></div>
+      <div class="card reveal"><div class="icon blue">🚧</div><h3>Rintangan</h3><p>Tidak menabrak di minimal <b>8 dari 10</b> skenario, jalur sesuai A*.</p></div>
+      <div class="card reveal"><div class="icon navy">✅</div><h3>Aplikasi</h3><p>Kasus uji fitur inti lulus dengan skor SUS minimal <b>68</b>.</p></div>
+      <div class="card reveal"><div class="icon">⏱️</div><h3>Integrasi</h3><p>Posisi drone tampil di aplikasi dengan jeda maksimal <b>5 detik</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JADWAL -->
+<section id="jadwal">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Jadwal</span>
+      <h2>Milestone 13 Okt – 30 Des 2026</h2>
+      <p class="lead">Metodologi Agile dengan papan Kanban di Trello.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><small>19 OKT 2026 · M1</small><h3>Proposal, RAB, dan papan Trello selesai</h3></div>
+      <div class="tl reveal"><small>9 NOV 2026 · M2</small><h3>SRS, desain UI/UX, dan ERD selesai</h3></div>
+      <div class="tl reveal"><small>16 NOV 2026 · M3</small><h3>Peta kota Webots dan drone terbang dasar siap</h3></div>
+      <div class="tl reveal"><small>30 NOV 2026 · M4</small><h3>Aplikasi, dashboard, database, API awal; navigasi A* berjalan</h3></div>
+      <div class="tl reveal"><small>14 DES 2026 · M5</small><h3>Integrasi aplikasi, API, database, dan simulasi selesai</h3></div>
+      <div class="tl reveal"><small>21 DES 2026 · M6</small><h3>Pengujian sistem dan navigasi selesai</h3></div>
+      <div class="tl reveal"><small>30 DES 2026 · M7</small><h3>Dokumentasi, demo, dan serah terima selesai</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIM -->
+<section id="tim" class="bg-soft">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Tim</span>
+      <h2>Lima orang di balik FoodDrone</h2>
+      <p class="lead">Mahasiswa Teknik Informatika, Universitas Nusa Putra.</p>
+    </div>
+    <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <article class="card member reveal"><div class="avatar">JB</div><h3>Javariau Bintang Muharram</h3><div class="role">Manajer Proyek</div><p>Kepala produksi, pengembang Webots &amp; controller drone, cyber security.</p></article>
+      <article class="card member reveal"><div class="avatar">RS</div><h3>Rayhan Sandika Ardaffa</h3><div class="role">UI/UX Designer</div><p>Wireframe dan mockup aplikasi serta web di Figma.</p></article>
+      <article class="card member reveal"><div class="avatar">FA</div><h3>Fathir Ardiansyah</h3><div class="role">Database &amp; Marketing</div><p>Desain database, ERD, poster, dan video demo.</p></article>
+      <article class="card member reveal"><div class="avatar">MR</div><h3>Moh. Raffi Alfatih</h3><div class="role">Developer</div><p>Aplikasi, web, database, dan API.</p></article>
+      <article class="card member reveal"><div class="avatar">MB</div><h3>Muhammad Bagis Dwi Erlangga</h3><div class="role">QA &amp; Dokumentasi</div><p>Pengujian, dokumentasi, dan laporan.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- RISIKO -->
+<section>
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Manajemen Risiko</span>
+      <h2>Risiko utama dan mitigasinya</h2>
+      <p class="lead">Tim memilih Rencana A: fokus fitur inti dulu, modul ML dan Google Play menyusul bila waktu cukup.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card risk-card reveal"><span class="tag vh">Sangat tinggi</span><h3>Drone tidak mencapai tujuan</h3><p>Uji dari titik sederhana, periksa koordinat dan ketinggian, catat hasil.</p></div>
+      <div class="card risk-card reveal"><span class="tag h">Tinggi</span><h3>Kesalahan program controller</h3><p>Pengembangan bertahap dan simpan versi kode yang berjalan.</p></div>
+      <div class="card risk-card reveal"><span class="tag h">Tinggi</span><h3>Pekerjaan anggota terlambat</h3><p>Tugas dipecah kecil, tenggat realistis di Trello, dipantau Kepala Produksi.</p></div>
+      <div class="card risk-card reveal"><span class="tag h">Tinggi</span><h3>Kesulitan integrasi</h3><p>Sepakati format hasil sejak awal dan uji integrasi bertahap.</p></div>
+      <div class="card risk-card reveal"><span class="tag h">Tinggi</span><h3>Jalur A* tidak sesuai</h3><p>Periksa representasi peta, uji beberapa skenario rintangan.</p></div>
+      <div class="card risk-card reveal"><span class="tag m">Sedang</span><h3>Webots lambat</h3><p>Kurangi objek saat uji dan simpan pekerjaan berkala.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK / CTA -->
+<section id="kontak" class="bg-navy cta">
+  <div class="container reveal">
+    <span class="eyebrow">Hubungi Kami</span>
+    <h2>Tertarik dengan FoodDrone?</h2>
+    <p class="lead">Ada pertanyaan, masukan, atau ingin lihat demo? Kontak tim proyek lewat kampus.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:GANTI-EMAIL-KAMU@example.com">Kirim Email</a>
+      <a class="btn btn-ghost" href="https://www.figma.com/design/NWIEmuNLsAD5HHEAQpBg3I/SkyBite?node-id=0-1&t=uZ6jlgJDzcCsc4L4-1" target="_blank" rel="noopener">Lihat Prototipe Figma ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <a href="#top" class="brand"><img src="assets/logo-mark.svg" alt=""><span>Food<b style="color:#f2661c">Drone</b></span></a>
+      <nav class="foot-links">
+        <a href="#tentang">Tentang</a><a href="#fitur">Fitur</a><a href="#jadwal">Jadwal</a><a href="#tim">Tim</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 FoodDrone · Proyek Mata Kuliah Manajemen Proyek Teknologi Informasi, Teknik Informatika, Universitas Nusa Putra. Prototipe simulasi, pembayaran hanya demo.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
